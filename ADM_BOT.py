@@ -1,5 +1,4 @@
 import os
-import re
 import uuid
 from urllib.parse import urlparse
 
@@ -23,7 +22,7 @@ DOWNLOAD_DIR = "downloads"
 
 
 def is_supported_video_url(value):
-    """Accept only YouTube URLs; do not pass arbitrary user URLs to pytube."""
+    """Accept only HTTPS YouTube URLs."""
     try:
         parsed = urlparse(value)
         host = (parsed.hostname or "").lower()
@@ -76,10 +75,10 @@ def download_audio(url):
         if audio is None:
             return None
 
-        # Use a generated filename; never use an untrusted video title as a path.
+        # Use a generated filename instead of an untrusted video title.
         audio_path = audio.download(
             output_path=DOWNLOAD_DIR,
-            filename=f"{uuid.uuid4().hex}.audio",
+            filename=f"{uuid.uuid4().hex}.mp3",
         )
         print("Аудио успешно скачано.")
         return audio_path
